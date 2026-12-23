@@ -88,7 +88,8 @@ async function registerDevice(env, req, claims, deviceId, body) {
   const name = String(body.name || '').slice(0, 64) || '未命名设备';
   await env.DB.prepare(`INSERT INTO devices (id, email, name, ip, ua, created_at, last_seen, revoked)
     VALUES (?, ?, ?, ?, ?, ?, ?, 0)
-    ON CONFLICT(id) DO UPDATE SET name = excluded.name, ip = excluded.ip, ua = excluded.ua, last_seen = excluded.last_seen`)
+    ON CONFLICT(id) DO UPDATE SET name = excluded.name, ip = excluded.ip, ua = excluded.ua,
+      last_seen = excluded.last_seen, revoked = 0`)
     .bind(deviceId, claims.e, name, ip, ua, now, now).run();
   return json({ success: true, deviceId, ip });
 }
@@ -134,8 +135,10 @@ async function kickDevice(env, claims, deviceId, body) {
   const target = String(body.deviceId || '');
   if (!target) return fail('缺少目标设备', 400);
   if (target === deviceId) return fail('不能移除当前设备', 400);
+  // 踢出 = 让这台设备的下一次请求被拒（客户端据此清空登录态），不是封 IP。
+  // 该设备重新登录时 register 会把 revoked 置回 0，随即恢复正常。
   await env.DB.prepare('UPDATE devices SET revoked = 1 WHERE id = ? AND email = ?').bind(target, claims.e).run();
-  return json({ success: true });
+  return json({ success: true, kicked: true });
 }
 
 export default {
