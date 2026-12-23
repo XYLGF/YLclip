@@ -10,7 +10,7 @@ binding = "ASSETS"
 [[d1_databases]]
 binding = "DB"
 database_name = "ylclip"
-database_id = "在控制台创建 D1 后把 ID 填这里"
+database_id = "874ea311-2daa-4701-aad0-3a230a6dac01"
 
 [vars]
 AUTH_BASE = "https://acss.ylai.website"
