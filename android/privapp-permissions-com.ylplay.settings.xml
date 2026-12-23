@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<permissions>
+    <privapp-permissions package="com.ylplay.settings">
+        <permission name="android.permission.READ_CLIPBOARD_IN_BACKGROUND" />
+    </privapp-permissions>
+</permissions>
