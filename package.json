@@ -1,0 +1,15 @@
+{
+  "name": "ylclip",
+  "version": "1.0.0",
+  "private": true,
+  "description": "跨设备剪贴板：Cloudflare Worker + D1，端到端加密，YLACSS 账号体系",
+  "license": "MIT",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "schema": "wrangler d1 execute ylclip --remote --file=schema.sql"
+  },
+  "devDependencies": {
+    "wrangler": "^4.42.0"
+  }
+}
