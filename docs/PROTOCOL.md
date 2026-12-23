@@ -19,7 +19,8 @@ x-device-id: <设备 UUID>
 ## 2. 设备
 - `POST /api/device/register` `{ "name": "Redmi K20" }`：写入/更新 `devices`，`ip` 取 `CF-Connecting-IP`，`last_seen` 取服务端时间。
 - `GET /api/devices`：返回 `{id,name,ip,lastSeen,current,revoked}`。
-- `POST /api/device/kick` `{ "deviceId": "..." }`：把目标设备 `revoked=1`。被踢设备再请求任何接口都返回 403。
+- `POST /api/device/kick` `{ "deviceId": "..." }`：把目标设备 `revoked=1`，等效于**远程退出那台设备的账号**。被踢设备下一次请求返回 403，客户端据此清空本地 token 回到未登录态。
+- 踢出不是封 IP、不是永久禁设备：该设备重新登录（`/api/device/register` 会把 `revoked` 归 0）即恢复正常。
 
 ## 3. 剪贴板
 ### 加密
