@@ -1,0 +1,20 @@
+name = "ylclip"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+
+# 静态页（index.html / sdk.js）：Cloudflare 会作为静态资源托管，根路径自动返回 index.html
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ylclip"
+database_id = "在控制台创建 D1 后把 ID 填这里"
+
+[vars]
+AUTH_BASE = "https://acss.ylai.website"
+
+# 不要写在这里：TOKEN_SECRET 用 Secret 注入
+# 控制台：Workers → ylclip → Settings → Variables and Secrets → 添加 Secret
+# 命令行：wrangler secret put TOKEN_SECRET
